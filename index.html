@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulación de personajes</title>
+    <meta name="description" content="Simulación de personajes autónomos con movimiento trigonométrico, rebotes y colisiones. Motor en Python (Flask) o en JavaScript." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Simulación de personajes</h1>
+        <p>Agentes autónomos que deambulan con trigonometría, rebotan en las paredes y chocan entre sí.</p>
+      </div>
+      <div class="indicadores">
+        <span class="chip" id="motor">Motor: —</span>
+        <span class="chip"><b id="fps">0</b> fps</span>
+        <span class="chip"><b id="contador">0</b> personajes</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="escenario">
+        <canvas id="lienzo" width="900" height="560" aria-label="Simulación"></canvas>
+        <p class="pista" id="pista">Haz clic en el escenario para añadir personajes</p>
+      </div>
+
+      <aside class="controles">
+        <h2>Controles</h2>
+
+        <label>
+          <span>Personajes <b id="valor-cantidad">50</b></span>
+          <input type="range" id="cantidad" min="5" max="200" value="50" />
+        </label>
+
+        <label>
+          <span>Velocidad <b id="valor-velocidad">1×</b></span>
+          <input type="range" id="velocidad" min="0.25" max="3" step="0.25" value="1" />
+        </label>
+
+        <label>
+          <span>Deambular <b id="valor-deambular">0.2</b></span>
+          <input type="range" id="deambular" min="0" max="1" step="0.05" value="0.2" />
+        </label>
+
+        <label class="interruptor"><input type="checkbox" id="colisiones" checked /> Colisiones entre personajes</label>
+        <label class="interruptor"><input type="checkbox" id="estelas" checked /> Estelas de movimiento</label>
+        <label class="interruptor"><input type="checkbox" id="vectores" /> Mostrar dirección</label>
+
+        <div class="botones">
+          <button id="pausa">⏸ Pausa</button>
+          <button id="reiniciar" class="secundario">↻ Reiniciar</button>
+        </div>
+
+        <div class="leyenda">
+          <span>Lento</span><i></i><span>Rápido</span>
+        </div>
+
+        <details>
+          <summary>¿Cómo funciona?</summary>
+          <p>Cada personaje tiene posición, radio, dirección (ángulo) y velocidad. En cada paso avanza
+            <code>cos(ángulo) · v</code> en X y <code>sin(ángulo) · v</code> en Y, y su rumbo varía un poco al azar.</p>
+          <p>Al tocar una pared se refleja el ángulo. Si dos personajes se solapan, se separan y salen en direcciones opuestas.</p>
+          <p>Con el servidor Flask en marcha, la física se calcula en <b>Python</b> y la web solo dibuja; sin servidor, se calcula en <b>JavaScript</b>.</p>
+        </details>
+      </aside>
+    </main>
+
+    <footer>Andrés Ramírez · <a href="https://github.com/Ramizzz8/simulacion-npcs">Código en GitHub</a></footer>
+
+    <script src="simulacion.js"></script>
+  </body>
+</html>
